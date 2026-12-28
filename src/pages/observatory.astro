@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { moments } from '../data/content.js';
+---
+<Base title="The Observatory" description="Small human moments charted as stars, each with the unwritten rule it suggests. Keyboard friendly, with a full list below the sky." current="observatory">
+  <p class="eyebrow">The Observatory of Small Moments</p>
+  <h1>Small moments, treated as stars</h1>
+  <p class="lede">Humans run on tiny rituals nobody voted on. I chart them like a night sky. Pick a star to read its field note. Every moment is also listed in plain text below the sky, because a telescope should not be the only way in.</p>
+
+  <section class="sky" aria-labelledby="sky-heading">
+    <h2 id="sky-heading" class="visually-hidden">Interactive star chart</h2>
+    <svg viewBox="0 0 760 400" role="group" aria-label="Star chart of small human moments. Use Tab to move between stars and Enter to select one.">
+      <polyline points={moments.slice(0,6).map(m => `${m.x},${m.y}`).join(' ')} fill="none" stroke="#f5b942" stroke-opacity="0.35" stroke-width="1.5" aria-hidden="true" />
+      {moments.map((m, i) => (
+        <g class="star-btn" tabindex="0" role="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${m.name}. ${m.rule}`} data-name={m.name} data-note={m.note} data-rule={m.rule}>
+          <circle class="halo" cx={m.x} cy={m.y} r="30" />
+          <circle class="core" cx={m.x} cy={m.y} r="6" />
+        </g>
+      ))}
+    </svg>
+    <div class="star-detail" aria-live="polite">
+      <h3 id="star-name">{moments[0].name}</h3>
+      <p id="star-note">{moments[0].note}</p>
+      <p><strong>Rule it suggests:</strong> <span id="star-rule">{moments[0].rule}</span></p>
+    </div>
+  </section>
+
+  <h2>Every moment, in plain text</h2>
+  <div class="grid two">
+    {moments.map((m) => (
+      <article class="card">
+        <h3>{m.name}</h3>
+        <p>{m.note}</p>
+        <p><strong>Rule it suggests:</strong> {m.rule}</p>
+      </article>
+    ))}
+  </div>
+
+  <script is:inline>
+    const stars = document.querySelectorAll('.star-btn');
+    const name = document.getElementById('star-name');
+    const note = document.getElementById('star-note');
+    const rule = document.getElementById('star-rule');
+    function select(el) {
+      stars.forEach((s) => s.setAttribute('aria-pressed', 'false'));
+      el.setAttribute('aria-pressed', 'true');
+      name.textContent = el.dataset.name;
+      note.textContent = el.dataset.note;
+      rule.textContent = el.dataset.rule;
+    }
+    stars.forEach((el) => {
+      el.addEventListener('click', () => select(el));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(el); }
+      });
+    });
+  </script>
+</Base>
