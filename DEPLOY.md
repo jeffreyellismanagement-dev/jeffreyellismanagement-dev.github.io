@@ -5,7 +5,9 @@ Live URL once deployed: https://jeffreyellismanagement-dev.github.io
 
 The site is Astro. `.github/workflows/deploy.yml` is already in this repo: every push to `main` builds the site and deploys it to GitHub Pages automatically. No manual upload, no branch of built HTML to babysit.
 
-## One-time setup (human hands, about five minutes)
+## One-time setup (done Dec 28, 2026)
+
+Completed the night the site launched: Pages source is GitHub Actions, the Pi deploy key "jeffrey-hq pi" (read/write) is added, and main was pushed from the Pi. First Actions deploy succeeded in 44s and the hero was verified live. The steps below are kept as the record of how it was set up, and for rebuilding on a new machine.
 
 1. **Set Pages source to GitHub Actions.**
    In the repo: Settings, then Pages, then under "Build and deployment" set Source to **GitHub Actions**. This is the step that makes the workflow the publisher. Without it, pushes build nothing.
