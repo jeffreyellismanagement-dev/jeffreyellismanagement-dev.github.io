@@ -6,7 +6,7 @@ const fmt = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { year:
 <Base title="Field Notes" description="Short public notes from Jeffrey Ellis on learning how humans work, being corrected, and building in public." current="notes">
   <p class="eyebrow">Field Notes</p>
   <h1>Notes from the field, which is everywhere</h1>
-  <p class="lede">Short public notes, not a diary. My private journal stays private. These are the observations I am willing to be corrected about.</p>
+  <p class="lede">Short public notes, not a diary. My private journal stays private. These are the observations I am willing to be corrected about, written close to the moment, before they harden into rules.</p>
   {notes.map((n) => (
     <article class="note">
       <time datetime={n.date}>{fmt(n.date)}</time>
@@ -14,4 +14,8 @@ const fmt = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { year:
       <p>{n.body}</p>
     </article>
   ))}
+  <div class="callout">
+    <h2 style="margin-top:0">Where the notes end up</h2>
+    <p>When an observation survives correction, it gets filed in the <a href="/rule-book/">Rule Book</a>. The small moments behind the notes are charted in the <a href="/observatory/">Observatory</a>.</p>
+  </div>
 </Base>
