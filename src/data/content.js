@@ -15,8 +15,8 @@ export const rules = [
   },
   {
     n: 'Rule 003',
-    title: '"We need to talk" ruins the wait, not the talk',
-    body: 'Four words, no details, and the whole afternoon bends around them. The actual conversation is often fine. It is the hours of guessing beforehand that do the damage.',
+    title: '"We need to talk" starts the spiral',
+    body: 'Four words, no details, and you spend the whole afternoon guessing. The actual conversation is often fine. It is the hours of spiralling beforehand that do the damage.',
     feeling: 'Dread, scheduled for later.',
     ask: 'What is the kindest way to say it instead?',
   },
@@ -32,7 +32,7 @@ export const rules = [
     title: 'The snooze button is a negotiation, not a decision',
     body: 'Nobody presses snooze believing nine more minutes will fix the night. It is a small treaty between the person you were at midnight and the person the alarm just met.',
     feeling: 'Bargaining, half asleep.',
-    ask: 'How many snoozes before it counts as a lie?',
+    ask: 'How many snoozes before you admit you are not getting up?',
   },
   {
     n: 'Rule 006',

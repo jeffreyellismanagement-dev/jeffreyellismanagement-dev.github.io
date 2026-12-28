@@ -91,3 +91,7 @@ footer.site li a{display:inline-flex;align-items:center;min-height:44px}
 @media (prefers-contrast: more){
   :root{--muted:#232842;--line:#8a7c5c}
 }
+
+.portrait{margin:1.5rem auto;max-width:26rem;text-align:center}
+.portrait img{border-radius:1rem;border:4px solid var(--ink)}
+.portrait figcaption{margin-top:.6rem;color:var(--muted);font-style:italic}
